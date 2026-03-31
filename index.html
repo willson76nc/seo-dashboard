@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Dashboard — Ahrefs Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="brand-text">
+          <span class="brand-name">SEO Intelligence</span>
+          <span class="brand-sub">Powered by Ahrefs</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Navigation</div>
+        <a class="nav-item active" data-page="home" href="#">
+          <i class="fa-solid fa-house"></i>
+          <span>Project Overview</span>
+        </a>
+        <a class="nav-item" data-page="keywords" href="#">
+          <i class="fa-solid fa-key"></i>
+          <span>Keywords by Project</span>
+        </a>
+        <a class="nav-item" data-page="research" href="#">
+          <i class="fa-solid fa-magnifying-glass-chart"></i>
+          <span>Keyword Research</span>
+        </a>
+        <a class="nav-item" data-page="tracking" href="#">
+          <i class="fa-solid fa-chart-mixed"></i>
+          <span>Tracking &amp; Analytics</span>
+        </a>
+        <a class="nav-item" data-page="library" href="#">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>Keyword Library</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-projects">
+        <div class="nav-section-label">Projects</div>
+        <div class="project-pill" data-project="zealous-web">
+          <span class="project-dot" style="background:#6366f1"></span>
+          <span>Zealous Web</span>
+        </div>
+        <div class="project-pill" data-project="nobesity">
+          <span class="project-dot" style="background:#10b981"></span>
+          <span>Nobesity</span>
+        </div>
+        <div class="project-pill" data-project="disti">
+          <span class="project-dot" style="background:#f59e0b"></span>
+          <span>The Disti Corp</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-info">
+          <i class="fa-solid fa-circle-check" style="color:#10b981"></i>
+          <span>3 Active Projects</span>
+        </div>
+        <div class="sidebar-footer-info">
+          <i class="fa-solid fa-clock"></i>
+          <span>Last sync: Mar 31, 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+          <div class="breadcrumb" id="breadcrumb">
+            <span>Dashboard</span>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span id="pageBreadcrumb">Project Overview</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" placeholder="Search keywords, projects..." id="globalSearch">
+          </div>
+          <div class="topbar-actions">
+            <button class="btn-icon" title="Refresh Data"><i class="fa-solid fa-rotate"></i></button>
+            <button class="btn-icon" title="Notifications"><i class="fa-solid fa-bell"></i><span class="notif-badge">3</span></button>
+            <div class="user-avatar">AH</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-container">
+
+        <!-- PAGE 1: HOME / PROJECT OVERVIEW -->
+        <div class="page active" id="page-home">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Project Overview</h1>
+              <p class="page-subtitle">Monitor all SEO projects at a glance</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export Report</button>
+              <button class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Project</button>
+            </div>
+          </div>
+
+          <!-- Summary Stats -->
+          <div class="stats-row" id="homeStats"></div>
+
+          <!-- Project Cards -->
+          <div class="section-header">
+            <h2 class="section-title">Active Projects</h2>
+            <div class="view-toggle">
+              <button class="view-btn active" data-view="grid"><i class="fa-solid fa-grid-2"></i></button>
+              <button class="view-btn" data-view="list"><i class="fa-solid fa-list"></i></button>
+            </div>
+          </div>
+          <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+
+        <!-- PAGE 2: KEYWORDS BY PROJECT -->
+        <div class="page" id="page-keywords">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Keywords by Project</h1>
+              <p class="page-subtitle">Keyword performance for your selected project</p>
+            </div>
+            <div class="page-header-actions">
+              <select class="project-selector" id="keywordsProjectSelect"></select>
+              <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export</button>
+            </div>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="ranking">
+              <i class="fa-solid fa-trophy"></i> Ranking Keywords
+            </button>
+            <button class="tab-btn" data-tab="organic">
+              <i class="fa-solid fa-leaf"></i> Organic Performance
+            </button>
+            <button class="tab-btn" data-tab="paid">
+              <i class="fa-solid fa-dollar-sign"></i> Paid Keywords
+            </button>
+          </div>
+
+          <div class="tab-content active" id="tab-ranking">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search keywords..." id="rankingSearch">
+              </div>
+              <div class="filter-group">
+                <select id="positionFilter">
+                  <option value="">All Positions</option>
+                  <option value="1-3">Top 3</option>
+                  <option value="4-10">4-10</option>
+                  <option value="11-30">11-30</option>
+                </select>
+                <select id="diffFilter">
+                  <option value="">All Difficulty</option>
+                  <option value="easy">Easy (0-30)</option>
+                  <option value="medium">Medium (31-60)</option>
+                  <option value="hard">Hard (61+)</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="rankingTable">
+                <thead>
+                  <tr>
+                    <th data-sort="keyword">Keyword <i class="fa-solid fa-sort"></i></th>
+                    <th data-sort="position">Position <i class="fa-solid fa-sort"></i></th>
+                    <th data-sort="volume">Volume <i class="fa-solid fa-sort"></i></th>
+                    <th data-sort="difficulty">Difficulty <i class="fa-solid fa-sort"></i></th>
+                    <th data-sort="traffic">Est. Traffic <i class="fa-solid fa-sort"></i></th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="rankingTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-organic">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search keywords..." id="organicSearch">
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="organicTable">
+                <thead>
+                  <tr>
+                    <th data-sort="keyword">Keyword <i class="fa-solid fa-sort"></i></th>
+                    <th data-sort="position">Position <i class="fa-solid fa-sort"></i></th>
+                    <th data-sort="traffic">Monthly Traffic <i class="fa-solid fa-sort"></i></th>
+                    <th data-sort="volume">Search Volume <i class="fa-solid fa-sort"></i></th>
+                    <th>Traffic Share</th>
+                    <th>Trend</th>
+                  </tr>
+                </thead>
+                <tbody id="organicTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-paid">
+            <div class="table-wrapper">
+              <table class="data-table" id="paidTable">
+                <thead>
+                  <tr>
+                    <th>Keyword</th>
+                    <th>Ad Position</th>
+                    <th>CPC</th>
+                    <th>Volume</th>
+                    <th>Competition</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="paidTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 3: KEYWORD RESEARCH -->
+        <div class="page" id="page-research">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Keyword Research &amp; AI Recommendations</h1>
+              <p class="page-subtitle">AI-powered keyword opportunities from Ahrefs data</p>
+            </div>
+            <div class="page-header-actions">
+              <select class="project-selector" id="researchProjectSelect"></select>
+              <button class="btn btn-primary" id="runAiScan"><i class="fa-solid fa-wand-magic-sparkles"></i> Run AI Scan</button>
+            </div>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="ahrefs-suggest">
+              <i class="fa-solid fa-lightbulb"></i> Ahrefs Suggestions
+            </button>
+            <button class="tab-btn" data-tab="competitor-gap">
+              <i class="fa-solid fa-users-viewfinder"></i> Competitor Gap
+            </button>
+            <button class="tab-btn" data-tab="industry-trends">
+              <i class="fa-solid fa-fire"></i> Industry Trends
+            </button>
+          </div>
+
+          <!-- AI Scan progress -->
+          <div class="ai-scan-bar" id="aiScanBar" style="display:none">
+            <div class="ai-scan-inner">
+              <div class="ai-scan-icon"><i class="fa-solid fa-robot"></i></div>
+              <div class="ai-scan-text">
+                <div class="ai-scan-title">AI is analyzing your niche...</div>
+                <div class="ai-scan-progress-bar"><div class="ai-scan-fill" id="aiScanFill"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content active" id="tab-ahrefs-suggest">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search recommendations..." id="suggestSearch">
+              </div>
+              <div class="filter-group">
+                <select id="oppFilter">
+                  <option value="">All Opportunities</option>
+                  <option value="high">High Opportunity</option>
+                  <option value="medium">Medium Opportunity</option>
+                  <option value="low">Low Opportunity</option>
+                </select>
+                <button class="btn btn-sm btn-primary" id="saveSelectedBtn"><i class="fa-solid fa-bookmark"></i> Save Selected (<span id="selectedCount">0</span>)</button>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="suggestTable">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="selectAllSuggest"></th>
+                    <th>Keyword</th>
+                    <th>Search Volume</th>
+                    <th>Difficulty</th>
+                    <th>AI Score</th>
+                    <th>Opportunity</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="suggestTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-competitor-gap">
+            <div class="competitor-header" id="competitorHeader"></div>
+            <div class="table-wrapper">
+              <table class="data-table" id="gapTable">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="selectAllGap"></th>
+                    <th>Keyword</th>
+                    <th>Competitor Ranking</th>
+                    <th>Volume</th>
+                    <th>Difficulty</th>
+                    <th>Gap Opportunity</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="gapTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-industry-trends">
+            <div class="trends-header">
+              <div class="trend-stat-card">
+                <i class="fa-solid fa-arrow-trend-up" style="color:#10b981"></i>
+                <div>
+                  <div class="trend-stat-num" id="trendingCount">0</div>
+                  <div class="trend-stat-label">Rising Keywords</div>
+                </div>
+              </div>
+              <div class="trend-stat-card">
+                <i class="fa-solid fa-fire" style="color:#f59e0b"></i>
+                <div>
+                  <div class="trend-stat-num" id="hotCount">0</div>
+                  <div class="trend-stat-label">Hot Topics</div>
+                </div>
+              </div>
+              <div class="trend-stat-card">
+                <i class="fa-solid fa-bolt" style="color:#6366f1"></i>
+                <div>
+                  <div class="trend-stat-num" id="emergingCount">0</div>
+                  <div class="trend-stat-label">Emerging Trends</div>
+                </div>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="trendsTable">
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="selectAllTrends"></th>
+                    <th>Keyword</th>
+                    <th>Current Volume</th>
+                    <th>3-Month Growth</th>
+                    <th>Trend Status</th>
+                    <th>Difficulty</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="trendsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Save Keywords Modal -->
+          <div class="modal-overlay" id="saveModal">
+            <div class="modal">
+              <div class="modal-header">
+                <h3><i class="fa-solid fa-bookmark"></i> Save Keywords to Project</h3>
+                <button class="modal-close" id="modalClose"><i class="fa-solid fa-times"></i></button>
+              </div>
+              <div class="modal-body">
+                <div class="modal-selected-keywords" id="modalKeywordList"></div>
+                <div class="modal-assign">
+                  <label>Assign to Project:</label>
+                  <select id="modalProjectSelect"></select>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalConfirm"><i class="fa-solid fa-check"></i> Save to Library</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 4: TRACKING & ANALYTICS -->
+        <div class="page" id="page-tracking">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Keyword Tracking &amp; Analytics</h1>
+              <p class="page-subtitle">Monitor position changes over time</p>
+            </div>
+            <div class="page-header-actions">
+              <select class="project-selector" id="trackingProjectSelect"></select>
+            </div>
+          </div>
+
+          <!-- Tracking Setup -->
+          <div class="tracking-setup-card">
+            <div class="tracking-setup-header">
+              <h3><i class="fa-solid fa-radar"></i> Tracked Keywords Setup</h3>
+              <span class="tracking-limit" id="trackingLimitBadge">0/10 Keywords</span>
+            </div>
+            <div class="tracking-setup-body">
+              <div class="tracked-chips" id="trackedChips"></div>
+              <div class="tracking-add-row">
+                <input type="text" class="tracking-input" id="trackKeywordInput" placeholder="Enter keyword to track...">
+                <button class="btn btn-primary btn-sm" id="addTrackKeyword"><i class="fa-solid fa-plus"></i> Add Keyword</button>
+                <button class="btn btn-secondary btn-sm" id="autoPopulate"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto-populate from Rankings</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Period Filter -->
+          <div class="period-filter-row">
+            <span>View Period:</span>
+            <div class="period-buttons">
+              <button class="period-btn" data-period="1">1 Month</button>
+              <button class="period-btn" data-period="3">3 Months</button>
+              <button class="period-btn active" data-period="6">6 Months</button>
+            </div>
+          </div>
+
+          <!-- Position History Chart -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3>Position History</h3>
+              <span class="chart-note"><i class="fa-solid fa-info-circle"></i> Lower position = Better ranking</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="positionChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Position History Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Monthly Position Snapshots</h3>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="positionHistoryTable">
+                <thead id="positionHistoryHead"></thead>
+                <tbody id="positionHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Analytics Section -->
+          <div class="analytics-grid" id="trackingAnalytics">
+            <div class="analytics-card analytics-improved">
+              <div class="analytics-card-header">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+                <h4>Improved</h4>
+              </div>
+              <div class="analytics-items" id="improvedKeywords"></div>
+            </div>
+            <div class="analytics-card analytics-declined">
+              <div class="analytics-card-header">
+                <i class="fa-solid fa-arrow-trend-down"></i>
+                <h4>Declined</h4>
+              </div>
+              <div class="analytics-items" id="declinedKeywords"></div>
+            </div>
+            <div class="analytics-card analytics-stable">
+              <div class="analytics-card-header">
+                <i class="fa-solid fa-minus"></i>
+                <h4>Stable</h4>
+              </div>
+              <div class="analytics-items" id="stableKeywords"></div>
+            </div>
+          </div>
+
+          <!-- Alerts -->
+          <div class="alerts-section">
+            <h3 class="section-title"><i class="fa-solid fa-bell"></i> Alerts &amp; Opportunities</h3>
+            <div class="alerts-grid" id="alertsGrid"></div>
+          </div>
+        </div>
+
+        <!-- PAGE 5: KEYWORD LIBRARY -->
+        <div class="page" id="page-library">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Keyword Library</h1>
+              <p class="page-subtitle">Repository of all saved keywords</p>
+            </div>
+            <div class="page-header-actions">
+              <select class="project-selector" id="libraryProjectSelect"></select>
+              <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export</button>
+            </div>
+          </div>
+
+          <div class="library-stats-row" id="libraryStats"></div>
+
+          <div class="table-toolbar">
+            <div class="search-box">
+              <i class="fa-solid fa-search"></i>
+              <input type="text" placeholder="Search saved keywords..." id="librarySearch">
+            </div>
+            <div class="filter-group">
+              <select id="libraryOppFilter">
+                <option value="">All Opportunities</option>
+                <option value="high">High Opportunity</option>
+                <option value="medium">Medium Opportunity</option>
+                <option value="low">Low Opportunity</option>
+              </select>
+              <select id="libraryStatusFilter">
+                <option value="">All Status</option>
+                <option value="saved">Saved</option>
+                <option value="tracking">In Tracking</option>
+                <option value="active">Active</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table" id="libraryTable">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Difficulty</th>
+                  <th>Traffic Potential</th>
+                  <th>AI Opportunity</th>
+                  <th>Status</th>
+                  <th>Date Saved</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="libraryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div> <!-- end page-container -->
+    </div> <!-- end main-content -->
+  </div> <!-- end app-wrapper -->
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
